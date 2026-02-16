@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="main-html">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boudhina Shop | Premium Marketplace</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* =========================================
+           1. CSS VARIABLES (THEMING)
+           ========================================= */
+        :root {
+            --primary: #FFD700;
+            --primary-dark: #b89b00;
+            --secondary: #25D366;
+            --danger: #ff4757;
+            --bg: #0b0b0b;
+            --card-bg: #1a1a1a;
+            --nav-bg: rgba(15, 15, 15, 0.98);
+            --text-main: #ffffff;
+            --text-muted: #b0b0b0;
+            --border: rgba(255, 255, 255, 0.1);
+            --input-bg: #222222;
+            --chat-sent: #056162;
+            --chat-received: #262d31;
+            --shadow: 0 10px 30px rgba(0,0,0,0.5);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-theme="light"] {
+            --bg: #f0f2f5;
+            --card-bg: #ffffff;
+            --nav-bg: rgba(255, 255, 255, 0.98);
+            --text-main: #1c1e21;
+            --text-muted: #606770;
+            --border: rgba(0, 0, 0, 0.1);
+            --input-bg: #f5f6f7;
+            --chat-sent: #dcf8c6;
+            --chat-received: #ffffff;
+            --shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        /* =========================================
+           2. GLOBAL STYLES
+           ========================================= */
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            padding-bottom: 90px;
+            transition: var(--transition);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, b { font-weight: 700; }
+
+        /* =========================================
+           3. HEADER & CONTROLS
+           ========================================= */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 25px;
+            background: var(--nav-bg);
+            backdrop-filter: blur(15px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+
+        .brand-logo {
+            font-weight: 900;
+            font-size: 22px;
+            color: var(--primary);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .icon-btn {
+            background: var(--input-bg);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 18px;
+        }
+
+        .icon-btn:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* =========================================
+           4. IMAGE SLIDER
+           ========================================= */
+        .promo-slider {
+            width: 100%;
+            height: 200px;
+            margin-bottom: 30px;
+            position: relative;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .slider-inner {
+            display: flex;
+            width: 300%;
+            height: 100%;
+            transition: transform 0.7s cubic-bezier(0.645, 0.045, 0.355, 1);
+        }
+
+        .slide-item {
+            width: 33.333%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .slide-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 25px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+        }
+
+        /* =========================================
+           5. PRODUCT CARDS
+           ========================================= */
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            margin-bottom: 25px;
+            overflow: hidden;
+            transition: var(--transition);
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow);
+        }
+
+        .card-img-box {
+            width: 100%;
+            height: 220px;
+            background: var(--input-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .card-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .price-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--primary);
+            color: #000;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-weight: 900;
+            font-size: 14px;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .seller-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* =========================================
+           6. BUTTONS & INPUTS
+           ========================================= */
+        .btn {
+            padding: 14px 25px;
+            border-radius: 15px;
+            border: none;
+            font-family: 'Cairo';
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 15px;
+        }
+
+        .btn-main { background: var(--primary); color: #000; width: 100%; }
+        .btn-main:hover { background: var(--primary-dark); transform: scale(1.02); }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        input[type="text"], input[type="number"], textarea {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            background: var(--input-bg);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            outline: none;
+            transition: var(--transition);
+        }
+
+        input:focus { border-color: var(--primary); }
+
+        /* =========================================
+           7. UPLOAD COMPONENT
+           ========================================= */
+        .upload-wrapper {
+            border: 2px dashed var(--border);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            background: var(--input-bg);
+            transition: var(--transition);
+        }
+
+        .upload-wrapper:hover { border-color: var(--primary); background: rgba(255, 215, 0, 0.05); }
+
+        #preview-img {
+            width: 100%;
+            max-height: 200px;
+            object-fit: contain;
+            border-radius: 10px;
+            margin-top: 15px;
+            display: none;
+        }
+
+        /* =========================================
+           8. CHAT INTERFACE
+           ========================================= */
+        .chat-full {
+            position: fixed;
+            inset: 0;
+            background: var(--bg);
+            z-index: 3000;
+            display: none;
+            flex-direction: column;
+        }
+
+        .chat-top {
+            padding: 15px 20px;
+            background: var(--nav-bg);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .chat-body {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background-image: url('https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png');
+            background-blend-mode: overlay;
+        }
+
+        .msg {
+            padding: 10px 18px;
+            border-radius: 18px;
+            max-width: 85%;
+            font-size: 14px;
+            position: relative;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .msg.sent {
+            align-self: flex-end;
+            background: var(--chat-sent);
+            color: white;
+            border-bottom-left-radius: 2px;
+        }
+
+        .msg.received {
+            align-self: flex-start;
+            background: var(--chat-received);
+            color: var(--text-main);
+            border-bottom-right-radius: 2px;
+        }
+
+        .chat-footer {
+            padding: 15px;
+            background: var(--nav-bg);
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        /* =========================================
+           9. BOTTOM NAVIGATION
+           ========================================= */
+        .navbar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: var(--nav-bg);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-top: 1px solid var(--border);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+        }
+
+        .nav-link {
+            flex: 1;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .nav-link i { font-size: 20px; }
+        .nav-link span { font-size: 12px; font-weight: 600; }
+        .nav-link.active { color: var(--primary); }
+
+        /* =========================================
+           10. TOAST & NOTIF
+           ========================================= */
+        #alert-box {
+            position: fixed;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary);
+            color: #000;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 900;
+            z-index: 9999;
+            display: none;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Direction specific */
+        [dir="ltr"] .msg.sent { border-bottom-left-radius: 18px; border-bottom-right-radius: 2px; }
+        [dir="ltr"] .msg.received { border-bottom-right-radius: 18px; border-bottom-left-radius: 2px; }
+
+    </style>
+</head>
+<body onload="initApp()">
+
+    <header>
+        <div class="brand-logo">Boudhina <span style="color:white">Shop</span></div>
+        <div class="header-actions">
+            <button class="icon-btn" onclick="ui.toggleTheme()"><i id="theme-ico" class="fa-solid fa-moon"></i></button>
+            <button class="icon-btn" onclick="ui.toggleLang()"><span id="lang-label">EN</span></button>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <section id="view-home" class="page active">
+            <div class="promo-slider">
+                <div class="slider-inner" id="main-slider">
+                    <div class="slide-item" style="background-image: url('https://wallpaperaccess.com/full/1155055.jpg')">
+                        <div class="slide-content"><h2 data-k="s1">حسابات نادرة</h2></div>
+                    </div>
+                    <div class="slide-item" style="background-image: url('https://wallpaperaccess.com/full/1561569.jpg')">
+                        <div class="slide-content"><h2 data-k="s2">جواهر فورية</h2></div>
+                    </div>
+                    <div class="slide-item" style="background-image: url('https://wallpaperaccess.com/full/2153526.jpg')">
+                        <div class="slide-content"><h2 data-k="s3">ضمان كامل</h2></div>
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="margin-bottom: 20px;" data-k="recent">آخر العروض</h3>
+            <div id="market-grid">
+                </div>
+        </section>
+
+        <section id="view-sell" class="page">
+            <h2 data-k="sell_title">نشر عرض جديد</h2>
+            <div class="card" style="padding: 25px;">
+                <div class="input-group">
+                    <label data-k="l_name">اسم البائع</label>
+                    <input type="text" id="in-name" placeholder="محمد علي...">
+                </div>
+                <div class="input-group">
+                    <label data-k="l_title">عنوان العرض</label>
+                    <input type="text" id="in-title" placeholder="حساب فري فاير ليفل 70">
+                </div>
+                <div class="input-group">
+                    <label data-k="l_price">السعر (دينار تونسي)</label>
+                    <input type="number" id="in-price" placeholder="50.00">
+                </div>
+                <div class="input-group">
+                    <label data-k="l_img">صورة الحساب</label>
+                    <div class="upload-wrapper" onclick="document.getElementById('file-up').click()">
+                        <i class="fa-solid fa-cloud-arrow-up" style="font-size: 30px; color: var(--primary);"></i>
+                        <p data-k="l_up_hint">اضغط لرفع صورة العرض</p>
+                        <img id="preview-img">
+                    </div>
+                    <input type="file" id="file-up" hidden accept="image/*" onchange="logic.preview(this)">
+                </div>
+                <button class="btn btn-main" onclick="logic.publish()">
+                    <i class="fa-solid fa-rocket"></i> <span data-k="btn_pub">نشر الآن في السوق</span>
+                </button>
+            </div>
+        </section>
+
+        <section id="view-chats" class="page">
+            <h2 data-k="chat_title">محادثاتي</h2>
+            <div id="chat-list-container">
+                </div>
+        </section>
+
+    </div>
+
+    <div id="chat-modal" class="chat-full">
+        <div class="chat-top">
+            <button class="icon-btn" onclick="ui.hideChat()"><i class="fa-solid fa-chevron-right"></i></button>
+            <div style="flex: 1;">
+                <b id="active-user-name">اسم المستخدم</b><br>
+                <small style="color: var(--secondary);" data-k="online">متصل الآن</small>
+            </div>
+        </div>
+        <div class="chat-body" id="chat-msgs-box"></div>
+        <div class="chat-footer">
+            <input type="text" id="chat-input-field" data-p="msg_p" placeholder="اكتب رسالتك هنا...">
+            <button class="icon-btn" style="background: var(--primary); color: #000; border: none;" onclick="logic.send()">
+                <i class="fa-solid fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <button class="nav-link active" onclick="ui.nav('home', this)">
+            <i class="fa-solid fa-house"></i><span data-k="n_home">الرئيسية</span>
+        </button>
+        <button class="nav-link" onclick="ui.nav('sell', this)">
+            <i class="fa-solid fa-circle-plus"></i><span data-k="n_sell">بيع</span>
+        </button>
+        <button class="nav-link" onclick="ui.nav('chats', this)">
+            <i class="fa-solid fa-comment-dots"></i><span data-k="n_chat">الدردشة</span>
+        </button>
+    </nav>
+
+    <div id="alert-box"></div>
+
+    <audio id="pop-sound" src="https://assets.mixkit.co/active_storage/sfx/2354/2354-preview.mp3"></audio>
+
+    <script>
+        /* =========================================
+           11. DATA & TRANSLATIONS
+           ========================================= */
+        const langData = {
+            ar: {
+                s1: "حسابات نادرة", s2: "جواهر فورية", s3: "ضمان كامل",
+                recent: "آخر العروض", sell_title: "نشر عرض جديد",
+                l_name: "اسم البائع", l_title: "عنوان العرض", l_price: "السعر (DT)",
+                l_img: "صورة الحساب", l_up_hint: "اضغط لرفع صورة العرض",
+                btn_pub: "نشر الآن في السوق", chat_title: "محادثاتي",
+                online: "متصل الآن", n_home: "الرئيسية", n_sell: "بيع",
+                n_chat: "الدردشة", msg_p: "اكتب رسالتك...",
+                empty: "السوق فارغ حالياً", btn_chat: "دردشة مع البائع"
+            },
+            en: {
+                s1: "Rare Accounts", s2: "Instant Diamonds", s3: "Full Guarantee",
+                recent: "Recent Offers", sell_title: "Post New Offer",
+                l_name: "Seller Name", l_title: "Account Title", l_price: "Price (DT)",
+                l_img: "Account Photo", l_up_hint: "Tap to upload photo",
+                btn_pub: "Publish in Market", chat_title: "My Conversations",
+                online: "Active Now", n_home: "Home", n_sell: "Sell",
+                n_chat: "Chats", msg_p: "Type a message...",
+                empty: "Market is empty", btn_chat: "Chat with Seller"
+            }
+        };
+
+        /* =========================================
+           12. CORE APP LOGIC
+           ========================================= */
+        const state = {
+            items: JSON.parse(localStorage.getItem('bp_items')) || [],
+            messages: JSON.parse(localStorage.getItem('bp_msgs')) || [],
+            theme: localStorage.getItem('bp_theme') || 'dark',
+            lang: localStorage.getItem('bp_lang') || 'ar',
+            activeChat: null,
+            tempImg: null
+        };
+
+        const ui = {
+            nav(view, btn) {
+                document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+                document.getElementById('view-' + view).classList.add('active');
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                btn.classList.add('active');
+                if(view === 'chats') logic.renderChatsList();
+                window.scrollTo(0,0);
+            },
+
+            toggleTheme() {
+                state.theme = state.theme === 'dark' ? 'light' : 'dark';
+                localStorage.setItem('bp_theme', state.theme);
+                this.applyTheme();
+            },
+
+            applyTheme() {
+                document.getElementById('main-html').setAttribute('data-theme', state.theme);
+                document.getElementById('theme-ico').className = state.theme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+            },
+
+            toggleLang() {
+                state.lang = state.lang === 'ar' ? 'en' : 'ar';
+                localStorage.setItem('bp_lang', state.lang);
+                this.applyLang();
+            },
+
+            applyLang() {
+                const isAr = state.lang === 'ar';
+                document.getElementById('main-html').dir = isAr ? 'rtl' : 'ltr';
+                document.getElementById('lang-label').innerText = isAr ? 'EN' : 'AR';
+                
+                document.querySelectorAll('[data-k]').forEach(el => {
+                    el.innerText = langData[state.lang][el.dataset.k];
+                });
+                document.querySelectorAll('[data-p]').forEach(el => {
+                    el.placeholder = langData[state.lang][el.dataset.p];
+                });
+                logic.renderMarket();
+            },
+
+            showChat(name) {
+                state.activeChat = name;
+                document.getElementById('active-user-name').innerText = name;
+                document.getElementById('chat-modal').style.display = 'flex';
+                logic.renderMessages();
+            },
+
+            hideChat() {
+                document.getElementById('chat-modal').style.display = 'none';
+            },
+
+            toast(msg) {
+                const b = document.getElementById('alert-box');
+                b.innerText = msg;
+                b.style.display = 'block';
+                setTimeout(() => b.style.display = 'none', 3000);
+            }
+        };
+
+        const logic = {
+            preview(input) {
+                if (input.files && input.files[0]) {
+                    const reader = new FileReader();
+                    reader.onload = e => {
+                        state.tempImg = e.target.result;
+                        const p = document.getElementById('preview-img');
+                        p.src = e.target.result;
+                        p.style.display = 'block';
+                    };
+                    reader.readAsDataURL(input.files[0]);
+                }
+            },
+
+            publish() {
+                const n = document.getElementById('in-name').value;
+                const t = document.getElementById('in-title').value;
+                const p = document.getElementById('in-price').value;
+
+                if(!n || !t || !p) return ui.toast("يرجى إكمال البيانات");
+
+                const item = { id: Date.now(), seller: n, title: t, price: p, img: state.tempImg };
+                state.items.push(item);
+                localStorage.setItem('bp_items', JSON.stringify(state.items));
+
+                // Reset
+                document.getElementById('in-name').value = "";
+                document.getElementById('in-title').value = "";
+                document.getElementById('in-price').value = "";
+                document.getElementById('preview-img').style.display = 'none';
+                state.tempImg = null;
+
+                ui.toast("تم النشر بنجاح");
+                this.renderMarket();
+                ui.nav('home', document.querySelector('.nav-link'));
+            },
+
+            renderMarket() {
+                const grid = document.getElementById('market-grid');
+                if(state.items.length === 0) {
+                    grid.innerHTML = `<div style="text-align:center; padding:50px; color:var(--text-muted)">${langData[state.lang].empty}</div>`;
+                    return;
+                }
+                grid.innerHTML = state.items.map(i => `
+                    <div class="card">
+                        <div class="card-img-box">
+                            <div class="price-badge">${i.price} DT</div>
+                            ${i.img ? `<img src="${i.img}">` : `<i class="fa-solid fa-gamepad" style="font-size:50px; color:var(--text-muted)"></i>`}
+                        </div>
+                        <div class="card-body">
+                            <div class="seller-info"><i class="fa-solid fa-user-circle"></i> ${i.seller}</div>
+                            <h3 style="margin: 0 0 15px 0;">${i.title}</h3>
+                            <button class="btn btn-main" onclick="ui.showChat('${i.seller}')">
+                                <i class="fa-solid fa-comments"></i> ${langData[state.lang].btn_chat}
+                            </button>
+                        </div>
+                    </div>
+                `).reverse().join('');
+            },
+
+            send() {
+                const field = document.getElementById('chat-input-field');
+                if(!field.value) return;
+
+                const m = { partner: state.activeChat, text: field.value, type: 'sent' };
+                state.messages.push(m);
+                localStorage.setItem('bp_msgs', JSON.stringify(state.messages));
+                field.value = "";
+                this.renderMessages();
+
+                // Mock seller reply
+                setTimeout(() => {
+                    state.messages.push({ partner: state.activeChat, text: "مرحباً، الحساب لا يزال متوفراً. هل تود التفاوض؟", type: 'received' });
+                    localStorage.setItem('bp_msgs', JSON.stringify(state.messages));
+                    this.renderMessages();
+                    document.getElementById('pop-sound').play();
+                }, 1500);
+            },
+
+            renderMessages() {
+                const box = document.getElementById('chat-msgs-box');
+                box.innerHTML = state.messages
+                    .filter(m => m.partner === state.activeChat)
+                    .map(m => `<div class="msg ${m.type}">${m.text}</div>`).join('');
+                box.scrollTop = box.scrollHeight;
+            },
+
+            renderChatsList() {
+                const container = document.getElementById('chat-list-container');
+                const partners = [...new Set(state.messages.map(m => m.partner))];
+                
+                if(partners.length === 0) {
+                    container.innerHTML = `<p style="text-align:center; color:var(--text-muted)">لا توجد محادثات</p>`;
+                    return;
+                }
+
+                container.innerHTML = partners.map(p => `
+                    <div class="card" style="padding:15px; display:flex; align-items:center; gap:15px; cursor:pointer" onclick="ui.showChat('${p}')">
+                        <div style="width:50px; height:50px; border-radius:50%; background:var(--primary); display:flex; align-items:center; justify-content:center; color:#000; font-weight:900">
+                            ${p.charAt(0).toUpperCase()}
+                        </div>
+                        <div style="flex:1">
+                            <b>${p}</b><br>
+                            <small style="color:var(--text-muted)">اضغط لمتابعة الدردشة</small>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        };
+
+        function initApp() {
+            ui.applyTheme();
+            ui.applyLang();
+            logic.renderMarket();
+            
+            // Slider Logic
+            let currentSlide = 0;
+            setInterval(() => {
+                currentSlide = (currentSlide + 1) % 3;
+                document.getElementById('main-slider').style.transform = `translateX(${currentSlide * 33.333}%)`;
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
